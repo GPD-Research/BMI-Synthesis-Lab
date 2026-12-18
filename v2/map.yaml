@@ -753,12 +753,12 @@ nodes:
     tier: 6
     kind: leap
     status: open
-    title: "Leap: thick branes, so the collision can be computed"
+    title: "Leap (v0 Candidate A, primary): thick branes, so the collision can be computed"
     file: v2/10_thick_brane.md
     section: "3"
     test: tests/thick_brane.py
     needs: "wall width (candidate tenth) and the wall-potential shape"
-    notes: "Registered 2026-11-23 with kills TK1–TK6 before any derivation. Must fix T₂/T₁, φ₀ or δ_z through the collision to be admitted. P1 unchanged; tuning not removed."
+    notes: "Registered 2026-11-23 with kills TK1–TK6 before any derivation. Selected 2026-12-17 as v0 primary track (Option 2: two positive-tension walls, v0/frameworks.md). Must fix T₂/T₁, φ₀ or δ_z through the collision to be admitted. P1 unchanged; tuning not removed."
     from:
       - id: axiom
         link: open
@@ -769,6 +769,31 @@ nodes:
       - id: thick_nec
         link: verified
         by: "v2/10_thick_brane.md §2c: Σ₂ stays thin or the geometry changes"
+  - id: fork_intersecting
+    tier: 6
+    kind: leap
+    status: paused
+    title: "v0 Candidate B (closed): overlapping / intersecting branes"
+    file: v0/frameworks.md
+    section: "2"
+    failure: "Closed 2026-12-17: codimension ≥ 2 gravity-localization obstacles and modulus proliferation (+3 to +5 parameters minimum)."
+    from:
+      - id: axiom
+        link: open
+        why: "C1 shearing picture; no localized-gravity action."
+  - id: fork_bubbles
+    tier: 6
+    kind: leap
+    status: killed
+    title: "v0 Candidate C (falsified): colliding vacuum bubbles"
+    file: v0/frameworks.md
+    section: "3"
+    test: tests/bubble_collision_kill.py
+    failure: "Falsified 2026-12-17 (C-K1–C-K4): CDL open geometry (Ω_k > 0) contradicts C8; Planck+BAO Ω_k < 0.0044; WMAP/Planck CMB bounds cap |ΔΦ| < 6.6×10⁻⁴ and quadrupole ~ 5×10⁻⁶ (5+ orders below Ω_DE); thin-wall flux dilutes as a⁻⁴/a⁻⁶ or triggers vacuum decay."
+    from:
+      - id: axiom
+        link: open
+        why: "4D vacuum-bubble alternative with no extra-dimensional branes."
   - id: fork_unified
     tier: 6
     kind: leap
@@ -876,5 +901,17 @@ nodes:
       - id: q_neff
         link: open
         why: "Needs the number first."
+  - id: kill_bubbles
+    tier: 7
+    kind: kill
+    status: fired
+    title: "v0 Candidate C kill: CDL curvature + Planck/WMAP CMB bounds"
+    file: v0/frameworks.md
+    section: "3"
+    test: tests/bubble_collision_kill.py
+    from:
+      - id: fork_bubbles
+        link: verified
+        by: "v0/frameworks.md §3; tests/bubble_collision_kill.py"
 
 contradictions: []

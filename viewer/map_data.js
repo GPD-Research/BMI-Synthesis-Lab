@@ -610,10 +610,13 @@ window.BMI_MAP = {
   "v2": {
    "conditional": [
     "data_cmbs4",
+    "fork_bubbles",
+    "fork_intersecting",
     "fork_thick",
     "fork_timeslip",
     "fork_unified",
     "fork_zt",
+    "kill_bubbles",
     "pre_action",
     "q_collision",
     "q_dm2",
@@ -1850,14 +1853,54 @@ window.BMI_MAP = {
      "kind": "leap",
      "line": 118,
      "needs": "wall width (candidate tenth) and the wall-potential shape",
-     "notes": "Registered 2026-11-23 with kills TK1–TK6 before any derivation. Must fix T₂/T₁, φ₀ or δ_z through the collision to be admitted. P1 unchanged; tuning not removed.",
+     "notes": "Registered 2026-11-23 with kills TK1–TK6 before any derivation. Selected 2026-12-17 as v0 primary track (Option 2: two positive-tension walls, v0/frameworks.md). Must fix T₂/T₁, φ₀ or δ_z through the collision to be admitted. P1 unchanged; tuning not removed.",
      "section": "3",
      "status": "open",
      "test": [
       "tests/thick_brane.py"
      ],
      "tier": 6,
-     "title": "Leap: thick branes, so the collision can be computed"
+     "title": "Leap (v0 Candidate A, primary): thick branes, so the collision can be computed"
+    },
+    {
+     "failure": "Closed 2026-12-17: codimension ≥ 2 gravity-localization obstacles and modulus proliferation (+3 to +5 parameters minimum).",
+     "file": "v0/frameworks.md",
+     "from": [
+      {
+       "id": "axiom",
+       "link": "open",
+       "why": "C1 shearing picture; no localized-gravity action."
+      }
+     ],
+     "id": "fork_intersecting",
+     "kind": "leap",
+     "line": 35,
+     "section": "2",
+     "status": "paused",
+     "test": [],
+     "tier": 6,
+     "title": "v0 Candidate B (closed): overlapping / intersecting branes"
+    },
+    {
+     "failure": "Falsified 2026-12-17 (C-K1–C-K4): CDL open geometry (Ω_k > 0) contradicts C8; Planck+BAO Ω_k < 0.0044; WMAP/Planck CMB bounds cap |ΔΦ| < 6.6×10⁻⁴ and quadrupole ~ 5×10⁻⁶ (5+ orders below Ω_DE); thin-wall flux dilutes as a⁻⁴/a⁻⁶ or triggers vacuum decay.",
+     "file": "v0/frameworks.md",
+     "from": [
+      {
+       "id": "axiom",
+       "link": "open",
+       "why": "4D vacuum-bubble alternative with no extra-dimensional branes."
+      }
+     ],
+     "id": "fork_bubbles",
+     "kind": "leap",
+     "line": 48,
+     "section": "3",
+     "status": "killed",
+     "test": [
+      "tests/bubble_collision_kill.py"
+     ],
+     "tier": 6,
+     "title": "v0 Candidate C (falsified): colliding vacuum bubbles"
     },
     {
      "file": "v2/00_axiom.md",
@@ -2031,6 +2074,26 @@ window.BMI_MAP = {
      "test": [],
      "tier": 7,
      "title": "CMB-S4 σ(N_eff) ≈ 0.03"
+    },
+    {
+     "file": "v0/frameworks.md",
+     "from": [
+      {
+       "by": "v0/frameworks.md §3; tests/bubble_collision_kill.py",
+       "id": "fork_bubbles",
+       "link": "verified"
+      }
+     ],
+     "id": "kill_bubbles",
+     "kind": "kill",
+     "line": 48,
+     "section": "3",
+     "status": "fired",
+     "test": [
+      "tests/bubble_collision_kill.py"
+     ],
+     "tier": 7,
+     "title": "v0 Candidate C kill: CDL curvature + Planck/WMAP CMB bounds"
     }
    ],
    "source": "v2/map.yaml"
