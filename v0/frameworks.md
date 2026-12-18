@@ -39,6 +39,7 @@ Nothing here modifies `v2/` or its frozen 9-parameter ledger.
 - **Parameter cost:** At least +1 over v2's base (wall width, plus a discrete wall-potential shape menu); does not remove the CC/RS tuning.
 - **Explicit drops to record before drafting an action:** C6, C9, C12; C5/C11 face timing and $m_p/m_e$ drift kills unless decoupled from late-time merger.
 - **Kill tests:** TK1–TK6 of `v2/10_thick_brane.md` §5.
+- **D1 & D2 (`v0/candidate_a_d1_d2.md`, `tests/thick_brane_d1_d2.py`, 2026-12-17):** TK1 **passed** via Option 2b (asymmetric warped core, $\omega_{\text{BD}} = \frac{4}{3}(e^{3d/\ell_{\text{mid}}}/\eta - 1)$); Option 2a (symmetric flat core) fails Cassini ($\omega_{\text{BD}} \to 0$) without a heavy stabilizer. Next: D3 (1+1D PDE collision, TK2–TK3).
 
 ### Candidate B — Overlapping / intersecting branes (CLOSED)
 - **Why closed:** Realizing distinct internal dimensions and braiding (C1, C9) requires codimension $\ge 2$, where 4D gravity localization generically encounters conical/bulk singularities and extra compactification/intersection/bridge moduli (+3 to +5 parameters minimum). Closed to avoid building an unfalsifiable parameter factory.
