@@ -1831,7 +1831,7 @@ window.BMI_MAP = {
      "title": "Leap: time slip as a clock effect on G"
     },
     {
-     "file": "v2/10_thick_brane.md",
+     "file": "v0/candidate_a_d1_d2.md",
      "from": [
       {
        "id": "axiom",
@@ -1851,13 +1851,14 @@ window.BMI_MAP = {
      ],
      "id": "fork_thick",
      "kind": "leap",
-     "line": 118,
-     "needs": "wall width (candidate tenth) and the wall-potential shape",
-     "notes": "Registered 2026-11-23 with kills TK1–TK6 before any derivation. Selected 2026-12-17 as v0 primary track (Option 2: two positive-tension walls, v0/frameworks.md). Must fix T₂/T₁, φ₀ or δ_z through the collision to be admitted. P1 unchanged; tuning not removed.",
-     "section": "3",
+     "line": 17,
+     "needs": "wall width + warp ratio l_mid/l_+ (+2) and the wall-potential shape",
+     "notes": "Registered 2026-11-23 with kills TK1–TK6. D1–D2 complete 2026-12-17: TK1 passed via Option 2b (asymmetric warped core, ω_BD = 4/3(e^{3d/l_mid}/η − 1)); Option 2a (flat core) fails Cassini (ω_BD → 0). Next: D3 (1+1D PDE collision, TK2–TK3).",
+     "section": "1",
      "status": "open",
      "test": [
-      "tests/thick_brane.py"
+      "tests/thick_brane.py",
+      "tests/thick_brane_d1_d2.py"
      ],
      "tier": 6,
      "title": "Leap (v0 Candidate A, primary): thick branes, so the collision can be computed"
@@ -1893,7 +1894,7 @@ window.BMI_MAP = {
      ],
      "id": "fork_bubbles",
      "kind": "leap",
-     "line": 48,
+     "line": 49,
      "section": "3",
      "status": "killed",
      "test": [
@@ -2086,7 +2087,7 @@ window.BMI_MAP = {
      ],
      "id": "kill_bubbles",
      "kind": "kill",
-     "line": 48,
+     "line": 49,
      "section": "3",
      "status": "fired",
      "test": [

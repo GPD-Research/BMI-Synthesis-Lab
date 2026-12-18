@@ -5,12 +5,14 @@ on:
     paths:
       - "v0/**"
       - "tests/bubble_collision_kill.py"
+      - "tests/thick_brane_d1_d2.py"
       - ".github/workflows/v0.yml"
   push:
     branches: [main]
     paths:
       - "v0/**"
       - "tests/bubble_collision_kill.py"
+      - "tests/thick_brane_d1_d2.py"
       - ".github/workflows/v0.yml"
 
 jobs:
@@ -23,3 +25,4 @@ jobs:
           python-version: "3.12"
       - run: pip install "sympy>=1.12,<2" numpy scipy
       - run: python3 tests/bubble_collision_kill.py
+      - run: python3 tests/thick_brane_d1_d2.py
