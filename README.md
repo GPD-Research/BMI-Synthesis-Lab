@@ -39,6 +39,15 @@ action and a parameter budget that CI enforces ([`v2/`](v2/README.md)).
 - **Next:** $\Delta N_{\text{eff}}$ as a number, whether BMI can ease the Hubble tension, and a
   second, cosmological test of the dark-matter candidate.
 
+## Where v0 stands (next-version framework selection)
+
+- **Original concept:** [`v0/README.md`](v0/README.md) records the pre-mathematical premises
+  (`C1–C13`, open question `O1`, sketch `S1`, and bump prediction `BP1`) separately from constraints.
+- **Framework decision ([`v0/frameworks.md`](v0/frameworks.md), 2026-12-17):**
+  - **Candidate A (primary track):** two thick positive-tension walls ([`v2/10_thick_brane.md`](v2/10_thick_brane.md) Option 2), the only calculable 1+1D collision candidate that fits B4 without exploding the parameter budget.
+  - **Candidate B (closed):** overlapping / intersecting branes — closed due to codimension $\ge 2$ gravity-localization obstacles and modulus proliferation.
+  - **Candidate C (falsified):** colliding vacuum bubbles — eliminated by Coleman–De Luccia open curvature ($\Omega_k > 0$, contradicting C8; Planck 2018 + BAO $\Omega_k < 0.0044$), $SO(2,1)$ CMB anisotropy/disc bounds (WMAP/Planck $|\Delta\Phi| < 6.6\times 10^{-4}$, quadrupole $\sim 5.3\times 10^{-6}$), and thin-wall kinematics (`tests/bubble_collision_kill.py`).
+
 The [theory map](https://gpd-research.com/BMI-Synthesis-Lab/viewer/) draws v2 and the audited v1 as
 flowcharts. It is read-only and is rebuilt from the repository on every change. Each box links to
 its file and check, each causal link is marked ✓ (verified) or ? (not yet worked out), and v1's

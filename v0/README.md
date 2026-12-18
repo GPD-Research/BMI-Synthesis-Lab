@@ -184,7 +184,8 @@ an oscillation on top of it from the echo.
      constraints [verify].
 
    For each candidate: what it forces, what it costs in parameters, what data could kill it, and
-   which of C1–C13 it can't hold.
+   which of C1–C13 it can't hold. *(Done 2026-12-17 in `v0/frameworks.md`: Candidate A primary,
+   Candidate B closed, Candidate C falsified — `tests/bubble_collision_kill.py`.)*
 2. **Write the action only after that**, keeping v2's rules: the ledger, kill criteria written
    first, and `RETRACTED.md`.
 3. **Check the draft action against C1–C13, one by one.** A concept the action drops is recorded
