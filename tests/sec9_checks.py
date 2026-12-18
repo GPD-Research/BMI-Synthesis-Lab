@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import sys
 import numpy as np
+from impact import g_of_T
 
 failures: list[str] = []
 
@@ -49,8 +50,22 @@ def dneff_weyl_per_eps(g_star_rh: float = G_STAR_RH) -> float:
 
 
 def dneff_mirror_per_f() -> float:
-    """Delta N_eff at CMB per unit f = x^4 for an identical mirror SM (separate entropy)."""
+    """Delta N_eff at CMB per unit f = x^4 when both sectors start with equal g_* (full SM)."""
     return G_RHO_CMB / (2.0 * RHO_1NU_OVER_GAMMA)
+
+
+def dneff_total_cassini(x_imp: float, T1_MeV: float, Omega: float) -> tuple[float, float, float]:
+    """Total Delta N_eff (mirror + Weyl) along Cassini (eps = f) for general reheating T1_MeV.
+
+    When g_*1(T1) != g_*2(T2_prop), f = (g_rho2 / g_rho1) * x_imp^4 and separate entropy
+    conservation gives (T2/T1)_CMB = x_imp * (g_s1 / g_s2)^{1/3}.
+    """
+    g1_rho, g1_s = g_of_T(T1_MeV)
+    g2_rho, g2_s = g_of_T(x_imp * T1_MeV / Omega)
+    f = (g2_rho / g1_rho) * x_imp ** 4
+    dneff_m = dneff_mirror_per_f() * (x_imp * (g1_s / g2_s) ** (1.0 / 3.0)) ** 4
+    dneff_w = dneff_weyl_per_eps(g1_rho) * f
+    return dneff_m + dneff_w, f, dneff_m
 
 
 def transition_temp_TeV(l_um: float, g_star: float = G_STAR_RH) -> float:
@@ -81,11 +96,28 @@ def main() -> None:
     print("=== 1. Delta N_eff range from (epsilon, f) ===")
     c_weyl = dneff_weyl_per_eps(G_STAR_RH)
     c_mirr = dneff_mirror_per_f()
-    c_tot = c_weyl + c_mirr   # along Cassini surface epsilon = f + Delta, Delta < 3.3e-5
-    f_max = DN_EFF_PLANCK_95 / c_tot
-    x_max = f_max ** 0.25
+    c_tot = c_weyl + c_mirr   # full-SM reheating (g_*1 = g_*2 = 106.75) along Cassini (eps ~ f)
+    f_max_sm = DN_EFF_PLANCK_95 / c_tot
+    x_max_sm = f_max_sm ** 0.25
     f_s4 = DN_EFF_CMBS4_1SIG / c_tot
     x_s4 = f_s4 ** 0.25
+
+    # General reheating scan (1 MeV <= T_R <= 1 TeV, Omega in {0.003, 0.01, 0.032, 1.0}):
+    # cooler collisions have g_*1(T_R) != g_*2(T_2^prop), so f = (g_*2/g_*1) x^4.
+    x_max_general = 0.0
+    x_min_bound = 1.0
+    for T1_MeV in np.logspace(0.0, 6.0, 120):
+        for Om in (0.003, 0.01, 0.032, 1.0):
+            # Bisect for x where dneff_total_cassini(x, T1_MeV, Om) = DN_EFF_PLANCK_95
+            lo, hi = 0.05, 0.8
+            for _ in range(30):
+                mid = 0.5 * (lo + hi)
+                if dneff_total_cassini(mid, float(T1_MeV), Om)[0] <= DN_EFF_PLANCK_95:
+                    lo = mid
+                else:
+                    hi = mid
+            x_max_general = max(x_max_general, lo)
+            x_min_bound = min(x_min_bound, lo)
 
     T_t_10um = transition_temp_TeV(10.0)
     T_o_13 = t_osc_TeV(13.2)   # P1 long-range edge (Eot-Wash 2020)
@@ -100,14 +132,16 @@ def main() -> None:
     dneff_w_small_l = c_weyl * eps_weyl_lsr(T_o_39, T_t_001um)
 
     print(f"info CMB coefficients: c_mirror = {c_mirr:.3f}, c_weyl(g*=106.75) = {c_weyl:.3f}, c_tot = {c_tot:.3f}")
-    print(f"info Planck (<0.30) along Cassini (eps ~ f): f < {f_max:.4f}, x = T_2/T_1 < {x_max:.3f}")
-    print(f"info CMB-S4 (>0.03) detection band: f > {f_s4:.4f}, x > {x_s4:.3f}")
+    print(f"info Planck (<0.30) full-SM (g_*1=g_*2=106.75) along Cassini: f < {f_max_sm:.4f}, x = T_2/T_1 < {x_max_sm:.3f}")
+    print(f"info Planck (<0.30) general T_R in [1 MeV, 1 TeV]: x_max ranges over [{x_min_bound:.3f}, {x_max_general:.3f}]")
+    print(f"info CMB-S4 (>0.03) full-SM detection band: f > {f_s4:.4f}, x > {x_s4:.3f}")
     print(f"info LSR emission at l=10 um (T_t={T_t_10um:.2f} TeV): T_o(13.2 TeV)={T_o_13:.2f} TeV => dN_eff_W < {dneff_w_13:.4f}")
     print(f"info LSR fixed-point ceiling (T_R >= T_t): eps_W = {eps_w_fp:.4e} => dN_eff_W(CMB) = {dneff_w_fp:.4f}")
     print(f"info LSR emission at l=0.01 um (T_t={T_t_001um:.1f} TeV, T_o=9.5 TeV): dN_eff_W = {dneff_w_small_l:.2e}")
 
     check("Weyl dark radiation is diluted relative to mirror SM (c_weyl ~ 2.87 < c_mirror ~ 7.40)", 2.7 < c_weyl < 3.1 and 7.2 < c_mirr < 7.6)
-    check("Cassini (eps ~ f) tightens x = T_2/T_1 bound from 0.45 to ~0.413", 0.40 < x_max < 0.425)
+    check("Full-SM Cassini (eps ~ f) tightens x = T_2/T_1 bound from 0.45 to ~0.413", 0.40 < x_max_sm < 0.425)
+    check("General cooler-collision envelope relaxes x_max only slightly to ~0.424 (< 0.45)", x_max_sm < x_max_general < 0.435)
     check("LSR emission ceiling at CMB is < 0.015 (below CMB-S4 0.03 target)", dneff_w_fp < 0.015)
     check("No non-zero lower bound on Delta N_eff (l -> 0 drives emission < 1e-4; f free down to 0)", dneff_w_small_l < 1e-4)
 

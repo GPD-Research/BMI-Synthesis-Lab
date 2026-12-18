@@ -25,7 +25,7 @@ $$
 
 Consequences (`tests/sec9_checks.py` §1):
 
-- **Upper bound (Planck $\Delta N_{\text{eff}} < 0.30$, 95% CL):** Including the mandatory Weyl partner $\epsilon \ge f$ tightens the mirror-temperature bound of `04_impact.md` §2 from $x < 0.45$ to **$x < 0.413$** ($f < 0.0292$).
+- **Upper bound (Planck $\Delta N_{\text{eff}} < 0.30$, 95% CL):** For full-SM reheating ($g_* = 106.75$ in both sectors, matching `04_impact.md` §2), including the mandatory Weyl partner $\epsilon \ge f$ tightens the mirror-temperature bound from $x < 0.45$ to **$x < 0.413$** ($f < 0.0292$). For cooler collisions ($T_R \in [1\,\mathrm{MeV}, 1\,\mathrm{TeV}]$) where the two sectors start with different relativistic particle counts, $f = (g_*^{(2)}/g_*^{(1)})\,x^4$ and separate entropy dilution shift the upper bound on $x$ across $[0.278, 0.424]$ (relaxing slightly to $x < 0.424$ near $T_R \approx 0.45\,\mathrm{GeV}$, still below $0.45$).
 - **CMB-S4 detection band ($\Delta N_{\text{eff}} \gtrsim 0.03$):** Reached only if the collision deposits $f > 0.0029$ ($x > 0.233$).
 - **Lower bound (LSR bulk-graviton emission):** With circle-modulus DM (`05_dark_sector.md`) forcing $T_R < T_o \approx 2.44\,\mathrm{TeV}\,(\ell_z^{-1}/10\,\mathrm{TeV})$ (including the canonical $\sqrt{2/3}$ factor in $m_\chi$, `06_predictions.md` §1) and the 5D tension transition $T_t \approx 5.30\,\mathrm{TeV}\,(10\,\mu\mathrm{m}/\ell)^{1/2}$:
   - At $\ell = 10\,\mu\mathrm{m}$ and the P1 long edge $\ell_z^{-1} = 13.2\,\mathrm{TeV}$ ($T_o = 3.22\,\mathrm{TeV}$): $\Delta N_{\text{eff}}^{\mathrm{Weyl}} < 0.0071$.
