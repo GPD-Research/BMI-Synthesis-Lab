@@ -230,20 +230,21 @@ alternative. Not yet computed: the low-$\ell$ CMB axis; the matching through the
 - Milestone 7 done; balance −9; **budget frozen at 9**. Next action is a test, not a derivation: P1 (ISL at $3$–$13\,\mu$m) or P2 (DESI DR2 chains).
 - P2 tested against the DR2 chains (2026-11-11): killed, `RETRACTED.md` N4. P1 open.
 
-## 9. Refocus todo (2026-11-17)
+## 9. Refocus todo (2026-11-17; closed in `08_sec9_refocus.md`)
 
 One observable that bears on both the dark sector and the Hubble tension. All of these test
 or sharpen the existing 9; none adds a parameter (freeze rules apply).
 
-- [ ] **$\Delta N_{\text{eff}}$ as a number.** The only observable dark-radiation combination is
-  $\epsilon + f$ (`04c_approach.md`; Cassini forces $\epsilon \approx f$). §6b lists it under "not
-  predictions". Compute the range the collision allows, with an error bar, and compare with
-  Planck ($\lesssim 0.3$) and CMB-S4 (target $\sim 0.03$–$0.06$), or show no range follows.
-- [ ] **Hubble tension.** Most surviving fixes add energy before recombination; extra radiation
-  needs $\Delta N_{\text{eff}} \sim 0.3$–$0.5$. Check whether $\epsilon + f$ or the radion can supply
-  it without breaking the CMB peaks. If the `04_impact.md` §4 bound ($\Delta N_{\text{eff}} \lesssim 0.03$)
-  holds, record that BMI cannot ease the tension this way.
-- [ ] **Dark matter, second handle.** Current candidate is the oscillating circle modulus
-  (`05_dark_sector.md`, $\delta_z$); its only lab handle is P1. Look for a cosmological one
-  (the $\Delta N_{\text{eff}}$ item above, or isocurvature).
+- [x] **$\Delta N_{\text{eff}}$ as a number (`08_sec9_refocus.md` §1).** Along Cassini ($\epsilon \approx f$),
+  $\Delta N_{\text{eff}} \approx 10.26\,f$ (tightening $x = T_2/T_1 < 0.413$ for full SM, $< 0.424$ across cooler collisions); LSR emission is
+  $\le 0.0192$ ($0.0136$ at the fixed point; below CMB-S4) and vanishes as $\ell \to 0$. **No non-zero lower bound follows**
+  ($0 \le \Delta N_{\text{eff}} < 0.30$; remains a bound, not a prediction).
+- [x] **Hubble tension (`08_sec9_refocus.md` §2).** **BMI cannot ease the tension** via $\epsilon + f$
+  (LSR $\Delta H_0 \le 0.12$ km/s/Mpc; free $\epsilon+f$ is generic
+  free-streaming radiation capped by Planck at $\lesssim 1.86$ km/s/Mpc) or the
+  radion ($\epsilon_\chi \ge 2.0\times 10^4$, potential fraction $< 1.2\times 10^{-9}$ at $z = 1100$).
+- [x] **Dark matter, second handle (`08_sec9_refocus.md` §3).** **No cosmological second handle
+  exists** on the frozen 9-parameter ledger ($\Delta N_{\text{eff}}$ and $\beta_{\text{iso}}$ are
+  kill bounds K2/K4 with no predicted floor; $\langle\chi^2\rangle$ shift in $\alpha$ is $< 10^{-34}$
+  even at BBN; $\tau \sim 8.6\times 10^{39}\,\mathrm{yr}$). **P1 remains the sole positive handle.**
 - Dark energy: branch closed (P2 killed, `RETRACTED.md` N4); re-opens only under the freeze rules.
