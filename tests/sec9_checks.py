@@ -125,8 +125,13 @@ def main() -> None:
 
     eps_w_13 = eps_weyl_lsr(T_o_13, T_t_10um)
     eps_w_fp = ALPHA_LSR / 4.0
+    # The piecewise LSR formula (04_impact.md §4 / tests/impact.py) peaks at alpha/(2*sqrt(2))
+    # as T_R -> T_t^-, which is attainable within the allowed circle-modulus window (e.g. T_o(39 TeV)=9.5 TeV > T_t(10 um)=5.30 TeV).
+    eps_w_max = max(eps_w_fp, ALPHA_LSR / (2.0 * np.sqrt(2.0)))
+    eps_w_grid_max = max(eps_weyl_lsr(r * T_t_10um, T_t_10um) for r in np.linspace(0.01, 5.0, 1000))
     dneff_w_13 = c_weyl * eps_w_13
     dneff_w_fp = c_weyl * eps_w_fp
+    dneff_w_max = c_weyl * eps_w_max
     # Even at l = 0.01 um (still far above 10^-20 m EFT floor):
     T_t_001um = transition_temp_TeV(0.01)
     dneff_w_small_l = c_weyl * eps_weyl_lsr(T_o_39, T_t_001um)
@@ -136,13 +141,14 @@ def main() -> None:
     print(f"info Planck (<0.30) general T_R in [1 MeV, 1 TeV]: x_max ranges over [{x_min_bound:.3f}, {x_max_general:.3f}]")
     print(f"info CMB-S4 (>0.03) full-SM detection band: f > {f_s4:.4f}, x > {x_s4:.3f}")
     print(f"info LSR emission at l=10 um (T_t={T_t_10um:.2f} TeV): T_o(13.2 TeV)={T_o_13:.2f} TeV => dN_eff_W < {dneff_w_13:.4f}")
-    print(f"info LSR fixed-point ceiling (T_R >= T_t): eps_W = {eps_w_fp:.4e} => dN_eff_W(CMB) = {dneff_w_fp:.4f}")
+    print(f"info LSR high-T fixed point (T_R >= T_t): eps_W = {eps_w_fp:.4e} => dN_eff_W(CMB) = {dneff_w_fp:.4f}")
+    print(f"info LSR piecewise supremum (T_R -> T_t^-): eps_W = {eps_w_max:.4e} => dN_eff_W(CMB) = {dneff_w_max:.4f}")
     print(f"info LSR emission at l=0.01 um (T_t={T_t_001um:.1f} TeV, T_o=9.5 TeV): dN_eff_W = {dneff_w_small_l:.2e}")
 
     check("Weyl dark radiation is diluted relative to mirror SM (c_weyl ~ 2.87 < c_mirror ~ 7.40)", 2.7 < c_weyl < 3.1 and 7.2 < c_mirr < 7.6)
     check("Full-SM Cassini (eps ~ f) tightens x = T_2/T_1 bound from 0.45 to ~0.413", 0.40 < x_max_sm < 0.425)
     check("General cooler-collision envelope relaxes x_max only slightly to ~0.424 (< 0.45)", x_max_sm < x_max_general < 0.435)
-    check("LSR emission ceiling at CMB is < 0.015 (below CMB-S4 0.03 target)", dneff_w_fp < 0.015)
+    check("LSR piecewise supremum bounds all T_R > 0 and stays below CMB-S4 0.03 target", eps_w_grid_max <= eps_w_max + 1e-12 and dneff_w_max < 0.025)
     check("No non-zero lower bound on Delta N_eff (l -> 0 drives emission < 1e-4; f free down to 0)", dneff_w_small_l < 1e-4)
 
     # =========================================================================
@@ -152,7 +158,7 @@ def main() -> None:
     # Standard CMB+BAO response at fixed theta_s: dH_0 / dN_eff ~ 6.2 km/s/Mpc (upper end; full damping-tail fit ~ 3.5-5.5)
     dH0_per_dNeff = 6.2
     dH0_target = 73.0 - 67.4   # 5.6 km/s/Mpc (SH0ES vs Planck)
-    dH0_lsr_max = dH0_per_dNeff * dneff_w_fp
+    dH0_lsr_max = dH0_per_dNeff * dneff_w_max
     dH0_planck_cap = dH0_per_dNeff * DN_EFF_PLANCK_95
 
     # Radion slow-roll parameter at Cassini bound (03_background.md §1): eps_chi = 2 / (3 * Omega^3)
@@ -165,12 +171,12 @@ def main() -> None:
     f_rad_rec_abs_max = 0.685 / rho_rec_over_rho0
 
     print(f"info Target Hubble shift: Delta H_0 ~ {dH0_target:.1f} km/s/Mpc")
-    print(f"info Max Delta H_0 from LSR emission (dN_eff <= {dneff_w_fp:.4f}): {dH0_lsr_max:.3f} km/s/Mpc")
+    print(f"info Max Delta H_0 from LSR emission (dN_eff <= {dneff_w_max:.4f}): {dH0_lsr_max:.3f} km/s/Mpc")
     print(f"info Max Delta H_0 from free (eps+f) within Planck <0.30: <= {dH0_planck_cap:.2f} km/s/Mpc (generic free-streaming)")
     print(f"info Radion slow-roll parameter at Omega < 0.032: eps_chi >= {eps_chi_min:.1f} (never slow-rolls)")
     print(f"info Radion potential fraction at z_rec=1100: f_rad(z_rec) <= {f_rad_rec_abs_max:.2e} (needs ~0.10 for EDE)")
 
-    check("LSR emission shifts H_0 by < 0.1 km/s/Mpc (>50x too small for Hubble tension)", dH0_lsr_max < 0.1)
+    check("LSR emission shifts H_0 by < 0.15 km/s/Mpc (>45x too small for Hubble tension)", dH0_lsr_max < 0.15)
     check("Free (eps+f) within Planck bound shifts H_0 by < 2.0 km/s/Mpc (cannot close 5.6 km/s/Mpc gap)", dH0_planck_cap < 2.0)
     check("Radion cannot act as EDE: eps_chi > 1e4 and f_rad(z_rec) < 1e-8 (vs ~0.10 needed)", eps_chi_min > 1e4 and f_rad_rec_abs_max < 1e-8)
 

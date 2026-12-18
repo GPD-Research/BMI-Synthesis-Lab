@@ -236,11 +236,11 @@ One observable that bears on both the dark sector and the Hubble tension. All of
 or sharpen the existing 9; none adds a parameter (freeze rules apply).
 
 - [x] **$\Delta N_{\text{eff}}$ as a number (`08_sec9_refocus.md` §1).** Along Cassini ($\epsilon \approx f$),
-  $\Delta N_{\text{eff}} \approx 10.26\,f$ (tightening $x = T_2/T_1 < 0.413$); LSR emission is
-  $\le 0.0136$ (below CMB-S4) and vanishes as $\ell \to 0$. **No non-zero lower bound follows**
+  $\Delta N_{\text{eff}} \approx 10.26\,f$ (tightening $x = T_2/T_1 < 0.413$ for full SM, $< 0.424$ across cooler collisions); LSR emission is
+  $\le 0.0192$ ($0.0136$ at the fixed point; below CMB-S4) and vanishes as $\ell \to 0$. **No non-zero lower bound follows**
   ($0 \le \Delta N_{\text{eff}} < 0.30$; remains a bound, not a prediction).
 - [x] **Hubble tension (`08_sec9_refocus.md` §2).** **BMI cannot ease the tension** via $\epsilon + f$
-  (LSR $\Delta H_0 \le 0.084$ km/s/Mpc; free $\epsilon+f$ is generic
+  (LSR $\Delta H_0 \le 0.12$ km/s/Mpc; free $\epsilon+f$ is generic
   free-streaming radiation capped by Planck at $\lesssim 1.86$ km/s/Mpc) or the
   radion ($\epsilon_\chi \ge 2.0\times 10^4$, potential fraction $< 1.2\times 10^{-9}$ at $z = 1100$).
 - [x] **Dark matter, second handle (`08_sec9_refocus.md` §3).** **No cosmological second handle

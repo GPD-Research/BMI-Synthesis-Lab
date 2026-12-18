@@ -1683,7 +1683,7 @@ window.BMI_MAP = {
       "tests/sec9_checks.py"
      ],
      "tier": 6,
-     "title": "ΔN_eff from ε + f: no lower bound (0 ≤ ΔN_eff < 0.30; x < 0.413; LSR ≤ 0.014)"
+     "title": "ΔN_eff from ε + f: no lower bound (0 ≤ ΔN_eff < 0.30; x < 0.413–0.424; LSR ≤ 0.019)"
     },
     {
      "file": "v2/08_sec9_refocus.md",
