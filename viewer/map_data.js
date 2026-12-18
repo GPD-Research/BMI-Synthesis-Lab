@@ -619,14 +619,11 @@ window.BMI_MAP = {
     "kill_bubbles",
     "pre_action",
     "q_collision",
-    "q_dm2",
-    "q_hubble",
-    "q_neff",
     "q_unlike"
    ],
    "contradictions": [],
    "meta": {
-    "summary": "Parameter budget frozen at 9; balance 0 − 9 = −9. P1 (fifth force) open, P2 (dark energy) killed. Next: ΔN_eff, the Hubble tension, a second dark-sector handle.",
+    "summary": "Parameter budget frozen at 9; balance 0 − 9 = −9. P1 (fifth force) open; P2 killed; §9 refocus closed (ΔN_eff bound-only, no Hubble fix, no second DM handle).",
     "tiers": [
      "Axiom",
      "Action and choices",
@@ -1664,70 +1661,74 @@ window.BMI_MAP = {
      "title": "P2: thawing w(z) from V₀e^{−cΦ}"
     },
     {
-     "file": "v2/STATUS.md",
+     "file": "v2/08_sec9_refocus.md",
      "from": [
       {
+       "by": "v2/08_sec9_refocus.md §1; tests/sec9_checks.py",
        "id": "impact_c",
-       "link": "open",
-       "why": "𝒞 is computed, but ε + f is not fixed by anything derived yet."
+       "link": "verified"
       },
       {
+       "by": "v2/08_sec9_refocus.md §1; tests/sec9_checks.py",
        "id": "cassini_window",
-       "link": "open",
-       "why": "Cassini bounds ε − f only."
+       "link": "verified"
       }
      ],
      "id": "q_neff",
-     "kind": "question",
-     "line": 233,
-     "section": "9",
-     "status": "open",
-     "test": [],
+     "kind": "derived",
+     "line": 14,
+     "section": "1",
+     "status": "derived",
+     "test": [
+      "tests/sec9_checks.py"
+     ],
      "tier": 6,
-     "title": "? ΔN_eff as a number (from ε + f)"
+     "title": "ΔN_eff from ε + f: no lower bound (0 ≤ ΔN_eff < 0.30; x < 0.413; LSR ≤ 0.014)"
     },
     {
-     "file": "v2/STATUS.md",
+     "file": "v2/08_sec9_refocus.md",
      "from": [
       {
+       "by": "v2/08_sec9_refocus.md §2; tests/sec9_checks.py",
        "id": "q_neff",
-       "link": "open",
-       "why": "Needs ΔN_eff ~ 0.3 to be reachable."
+       "link": "verified"
       },
       {
+       "by": "v2/08_sec9_refocus.md §2; tests/radion_hz.py; tests/sec9_checks.py",
        "id": "par_sigma2",
-       "link": "open",
-       "why": "Attractive radion in H(z): radion_hz.py bounds it, no positive result."
+       "link": "verified"
       }
      ],
      "id": "q_hubble",
-     "kind": "question",
-     "line": 233,
-     "section": "9",
-     "status": "open",
+     "kind": "derived",
+     "line": 39,
+     "section": "2",
+     "status": "derived",
      "test": [
       "tests/radion_hz.py"
      ],
      "tier": 6,
-     "title": "? Can BMI address the Hubble tension (ε + f or the radion)?"
+     "title": "Hubble tension: cannot ease via ε + f (≤1.86 km/s/Mpc) or radion (ε_χ ≥ 2×10⁴)"
     },
     {
-     "file": "v2/STATUS.md",
+     "file": "v2/08_sec9_refocus.md",
      "from": [
       {
+       "by": "v2/08_sec9_refocus.md §3; tests/sec9_checks.py",
        "id": "structure",
-       "link": "open",
-       "why": "CDM everywhere: no structure signature to test."
+       "link": "verified"
       }
      ],
      "id": "q_dm2",
-     "kind": "question",
-     "line": 233,
-     "section": "9",
-     "status": "open",
-     "test": [],
+     "kind": "derived",
+     "line": 54,
+     "section": "3",
+     "status": "derived",
+     "test": [
+      "tests/sec9_checks.py"
+     ],
      "tier": 6,
-     "title": "? A second cosmological handle on the dark sector"
+     "title": "Circle-modulus DM: no cosmological second handle (P1 remains sole positive test)"
     },
     {
      "file": "v2/04c_approach.md",

@@ -6,7 +6,7 @@
 meta:
   version: v2
   title: "BMI v2: from the axiom to the data"
-  summary: "Parameter budget frozen at 9; balance 0 − 9 = −9. P1 (fifth force) open, P2 (dark energy) killed. Next: ΔN_eff, the Hubble tension, a second dark-sector handle."
+  summary: "Parameter budget frozen at 9; balance 0 − 9 = −9. P1 (fifth force) open; P2 killed; §9 refocus closed (ΔN_eff bound-only, no Hubble fix, no second DM handle)."
   tiers:
     - Axiom
     - Action and choices
@@ -650,44 +650,46 @@ nodes:
         by: "v2/06_predictions.md §4b"
   - id: q_neff
     tier: 6
-    kind: question
-    status: open
-    title: "? ΔN_eff as a number (from ε + f)"
-    file: v2/STATUS.md
-    section: "9"
+    kind: derived
+    status: derived
+    title: "ΔN_eff from ε + f: no lower bound (0 ≤ ΔN_eff < 0.30; x < 0.413; LSR ≤ 0.014)"
+    file: v2/08_sec9_refocus.md
+    section: "1"
+    test: tests/sec9_checks.py
     from:
       - id: impact_c
-        link: open
-        why: "𝒞 is computed, but ε + f is not fixed by anything derived yet."
+        link: verified
+        by: "v2/08_sec9_refocus.md §1; tests/sec9_checks.py"
       - id: cassini_window
-        link: open
-        why: "Cassini bounds ε − f only."
+        link: verified
+        by: "v2/08_sec9_refocus.md §1; tests/sec9_checks.py"
   - id: q_hubble
     tier: 6
-    kind: question
-    status: open
-    title: "? Can BMI address the Hubble tension (ε + f or the radion)?"
-    file: v2/STATUS.md
-    section: "9"
+    kind: derived
+    status: derived
+    title: "Hubble tension: cannot ease via ε + f (≤1.86 km/s/Mpc) or radion (ε_χ ≥ 2×10⁴)"
+    file: v2/08_sec9_refocus.md
+    section: "2"
     test: tests/radion_hz.py
     from:
       - id: q_neff
-        link: open
-        why: "Needs ΔN_eff ~ 0.3 to be reachable."
+        link: verified
+        by: "v2/08_sec9_refocus.md §2; tests/sec9_checks.py"
       - id: par_sigma2
-        link: open
-        why: "Attractive radion in H(z): radion_hz.py bounds it, no positive result."
+        link: verified
+        by: "v2/08_sec9_refocus.md §2; tests/radion_hz.py; tests/sec9_checks.py"
   - id: q_dm2
     tier: 6
-    kind: question
-    status: open
-    title: "? A second cosmological handle on the dark sector"
-    file: v2/STATUS.md
-    section: "9"
+    kind: derived
+    status: derived
+    title: "Circle-modulus DM: no cosmological second handle (P1 remains sole positive test)"
+    file: v2/08_sec9_refocus.md
+    section: "3"
+    test: tests/sec9_checks.py
     from:
       - id: structure
-        link: open
-        why: "CDM everywhere: no structure signature to test."
+        link: verified
+        by: "v2/08_sec9_refocus.md §3; tests/sec9_checks.py"
   - id: q_collision
     tier: 6
     kind: question
