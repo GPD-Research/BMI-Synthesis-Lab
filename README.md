@@ -36,15 +36,14 @@ action and a parameter budget that CI enforces ([`v2/`](v2/README.md)).
 - **Dead:** P2, thawing dark energy (killed by DESI DR2, 2026-11-11); dark energy as the inter-brane
   potential; the mirror Standard Model as dark matter. The action does not produce a primordial
   spectrum.
-- **Next:** $\Delta N_{\text{eff}}$ as a number, whether BMI can ease the Hubble tension, and a
-  second, cosmological test of the dark-matter candidate.
+- **Refocus checks closed ([`v2/08_sec9_refocus.md`](v2/08_sec9_refocus.md), 2026-12-17):** no non-zero lower bound on $\Delta N_{\text{eff}}$ ($0 \le \Delta N_{\text{eff}} < 0.30$), BMI cannot ease the Hubble tension via $\epsilon + f$ or the radion, and no cosmological second handle exists for circle-modulus DM. **P1 remains the sole open positive test of v2.**
 
 ## Where v0 stands (next-version framework selection)
 
 - **Original concept:** [`v0/README.md`](v0/README.md) records the pre-mathematical premises
   (`C1–C13`, open question `O1`, sketch `S1`, and bump prediction `BP1`) separately from constraints.
 - **Framework decision ([`v0/frameworks.md`](v0/frameworks.md), 2026-12-17):**
-  - **Candidate A (primary track):** two thick positive-tension walls ([`v2/10_thick_brane.md`](v2/10_thick_brane.md) Option 2), the only calculable 1+1D collision candidate that fits B4 without exploding the parameter budget.
+  - **Candidate A (primary track — paused after D3):** two thick positive-tension walls ([`v2/10_thick_brane.md`](v2/10_thick_brane.md) Option 2). D1–D2 passed TK1 via Option 2b ([`v0/candidate_a_d1_d2.md`](v0/candidate_a_d1_d2.md)), but the D3 1+1D collision PDE fired TK3 (velocity-dependent output, 0 of 9 ledger parameters fixed; [`v0/candidate_a_d3.md`](v0/candidate_a_d3.md)). Fork paused, not admitted.
   - **Candidate B (closed):** overlapping / intersecting branes — closed due to codimension $\ge 2$ gravity-localization obstacles and modulus proliferation.
   - **Candidate C (falsified):** colliding vacuum bubbles — eliminated by Coleman–De Luccia open curvature ($\Omega_k > 0$, contradicting C8; Planck 2018 + BAO $\Omega_k < 0.0044$), $SO(2,1)$ CMB anisotropy/disc bounds (WMAP/Planck $|\Delta\Phi| < 6.6\times 10^{-4}$, quadrupole $\sim 5.3\times 10^{-6}$), and thin-wall kinematics (`tests/bubble_collision_kill.py`).
 
@@ -79,6 +78,25 @@ and ledger disagree.
 are checked against fixed references, kill criteria are set before the data arrive, the way tests
 are written before a release, and a result counts only when an independent check reproduces it.
 BMI is the project where both are measured at once.
+
+### Meta-Conclusion (2026-12-17)
+
+The primary result of the BMI experiment is methodological, not cosmological:
+
+- **What agentic AI + ledger discipline excels at:** Given a fixed action, CI-enforced parameter
+  accounting, and pre-registered kill tests, an agentic AI reliably builds reproducible checks,
+  catches hidden assumptions, kills failing branches cleanly, and prevents self-delusion.
+- **Where the human–AI loop hits a ceiling:** Translating an intuitive conceptual model into math
+  without a genuinely new organizing mathematical principle (a new symmetry or consistency
+  constraint) creates a joint bottleneck. The AI's training prior naturally reaches for the cleanest
+  established machinery (Randall–Sundrum warped geometry, thawing exponential quintessence, 1+1D
+  kink PDEs) — precisely the frameworks whose failure modes are already mapped — so without
+  foundational mathematical novelty from the human investigator, the pathway converges on
+  preexisting kills.
+- **Outlook:** A publication-ready deconstruction of this v1 → v2 → v0 experiment is the planned
+  future deliverable of this repository. Meanwhile, [Physics IDE](https://gpd-research.com/physics-ide.html)
+  remains active: when a physicist *does* bring a genuinely novel foundational principle, an
+  automated ledger-and-kill-test workbench can accelerate testing and keep the build honest.
 <!-- site:end -->
 
 > **Notice.** The 15 Hz ringdown split and the 5.557σ result described below have been
