@@ -104,7 +104,13 @@ def run_sine_gordon(v: float = 0.5) -> tuple[float, float]:
     U_fn = lambda w: 1.0 - np.cos(w)
     dU_fn = lambda w: np.sin(w)
 
-    E0 = float(np.trapezoid(energy_density(W0, Wt0, dy, U_fn), y))
+    e0 = energy_density(W0, Wt0, dy, U_fn)
+    p0 = momentum_density(W0, Wt0, dy)
+    _, _, ML_in = window_epm(e0, p0, y, y < 0.0)
+    _, _, MR_in = window_epm(e0, p0, y, y > 0.0)
+    E0 = float(np.trapezoid(e0, y))
+    E_kin_in = E0 - (ML_in + MR_in)
+
     W, Wt = evolve_verlet(W0, Wt0, dy, dt, n_steps, dU_fn)
     e_end = energy_density(W, Wt, dy, U_fn)
     E_end = float(np.trapezoid(e_end, y))
@@ -114,15 +120,17 @@ def run_sine_gordon(v: float = 0.5) -> tuple[float, float]:
     y_k = v * t_end - y0
     in_walls = (np.abs(y - y_k) <= 6.0) | (np.abs(y + y_k) <= 6.0)
     E_bulk = float(np.trapezoid(np.where(in_walls, 0.0, e_end), y))
-    f_bulk = E_bulk / E_end
+    f_bulk = E_bulk / E_kin_in
     return rel_E, f_bulk
 
 
 def run_phi4(v: float) -> dict[str, float | bool]:
     """Symmetric phi^4 kink-antikink collision (Option 2a)."""
-    L, dy, dt = 55.0, 0.08, 0.03
-    y = np.arange(-L, L + 0.5 * dy, dy)
-    y0, t_end = 10.0, 48.0
+    dy, dt = 0.08, 0.03
+    y0 = 10.0
+    t_end = y0 / v + 32.0
+    n_half = int(np.ceil(max(55.0, t_end + y0 + 10.0) / dy))
+    y = np.linspace(-n_half * dy, n_half * dy, 2 * n_half + 1)
     n_steps = int(round(t_end / dt))
     gam = 1.0 / np.sqrt(1.0 - v * v)
 

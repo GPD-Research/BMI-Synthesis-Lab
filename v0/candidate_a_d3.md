@@ -10,7 +10,7 @@
 **TK3 FIRES — the thick-brane fork is PAUSED, not admitted to the ledger.**
 
 1. **Incoming-velocity dependence (TK3, Lorentz-invariant):** At fixed action parameters, varying the physical Lorentz-invariant incoming relative velocity $v_{\text{rel}}$ controls the outgoing reheating and radiation across every potential on the `v2/10_thick_brane.md` menu:
-   - In **Option 2a ($\phi^4$)**: changing $v$ switches qualitatively between bion capture/annihilation ($v = 0.15$) and escape ($v = 0.35, 0.55$), drops the internal reheating fraction $f_{\text{heat}}$ from $59.4\%$ to $33.4\%$, and doubles $\epsilon_{\text{int}} = E_{\text{bulk}} / \Delta M_1$ from $0.136$ to $0.273$.
+   - In **Option 2a ($\phi^4$)**: changing $v$ switches qualitatively between bion capture/annihilation ($v = 0.15$) and escape ($v = 0.35, 0.55$), drops the internal reheating fraction $f_{\text{heat}}$ from $58.5\%$ to $33.2\%$, and raises $\epsilon_{\text{int}} = E_{\text{bulk}} / \Delta M_1$ from $0.166$ to $0.283$.
    - In **Option 2b ($\phi^6$, $W_m = 0.35$)**: increasing $v_{\text{rel}}$ from $0.40 \to 0.55 \to 0.70$ raises the internal reheating fraction $f_{\text{heat}}$ from $< 10^{-4}$ to $2.0 \times 10^{-4}$ to $3.3 \times 10^{-3}$ ($>15\times$ jump from $0.55$ to $0.70$).
    D3 therefore **fixes 0 of the 9 ledger parameters** and does not pay for the +2 parameter cost ($w, \ell_{\text{mid}}/\ell_+$) from D1–D2.
 2. **Quasi-elastic bounce in Option 2b ($\phi^6$):** Once cold translational recoil ($E_{\text{kin},i} = E_i - M_i^{\text{out}}$) is separated from Lorentz-invariant internal wall reheating ($\Delta M_i = \sqrt{E_i^2 - P_i^2} - M_i^{\text{in}}$), the topological 3-vacuum double-kink bounce ($W: -1 \to W_m \to +1$) is **$>99.6\%$ elastic** across all tested speeds ($f_{\text{heat}} < 0.35\%$, $f_{\text{bulk}} < 0.05\%$). Topological protection prevents annihilation, so the bounce barely reheats either brane and produces negligible bulk radiation ($\epsilon \ll 1$).
@@ -43,10 +43,10 @@ Boost invariance is verified directly by comparing the same $(W_m = 0.35, v_{\te
 
 | Model | $v$ | Outcome | $|\Delta E / E_0|$ | $E_R / E_L$ | $f_{\text{heat}}$ | $f_{\text{bulk}}$ | $\epsilon_{\text{int}} = E_{\text{bulk}} / \Delta M_1$ |
 |---|---:|---|---:|---:|---:|---:|---:|
-| Sine-Gordon | 0.50 | pass-through | $1.36 \times 10^{-8}$ | — | — | $0.0000$ | — |
-| $\phi^4$ (2a) | 0.15 | **bion / capture** | $2.39 \times 10^{-4}$ | 1.000000 | — | — | $\infty$ (no escape) |
-| $\phi^4$ (2a) | 0.35 | escape | $4.74 \times 10^{-4}$ | 1.000000 | **0.594** | 0.040 | **0.136** |
-| $\phi^4$ (2a) | 0.55 | escape | $2.01 \times 10^{-4}$ | 1.000000 | **0.334** | 0.046 | **0.273** |
+| Sine-Gordon | 0.50 | pass-through | $4.15 \times 10^{-8}$ | — | — | $0.0001$ | — |
+| $\phi^4$ (2a) | 0.15 | **bion / capture** | $4.08 \times 10^{-4}$ | 1.000000 | — | — | $\infty$ (no escape) |
+| $\phi^4$ (2a) | 0.35 | escape | $2.73 \times 10^{-4}$ | 1.000000 | **0.585** | 0.049 | **0.166** |
+| $\phi^4$ (2a) | 0.55 | escape | $2.02 \times 10^{-5}$ | 1.000000 | **0.332** | 0.047 | **0.283** |
 
 ### 3.2 Option 2b (asymmetric 3-vacuum $\phi^6$, COM frame)
 
